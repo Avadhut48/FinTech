@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blossom Mission | Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="VIDEOPage.css">
+</head>
+<body class="text-[#ffdce3] min-h-screen">
+
+    <div class="video-bg-container">
+        <video autoplay loop muted playsinline class="video-bg" id="bgVideo">
+            <source src="https://www.pexels.com/download/video/31313620/" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="relative z-10 flex p-8 gap-8">
+        <aside class="w-64 hidden lg:block">
+            <div class="glass-sidebar p-6 rounded-3xl border border-pink-500/20">
+                <p class="text-[10px] uppercase tracking-widest opacity-40 mb-6">Sections</p>
+                <nav class="flex flex-col gap-2">
+                    <button class="nav-link active">Victim Stories</button>
+                    <button class="nav-link">Field Records</button>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="flex-1">
+            <header class="text-center mb-16">
+                <h1 class="text-4xl font-serif tracking-[0.4em] uppercase opacity-90 italic">If I Could Speak</h1>
+            </header>
+
+            <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </main>
+    </div>
+
+    <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-md">
+        <button id="close-modal" class="absolute top-10 right-10 text-white text-5xl font-light">&times;</button>
+        <div class="w-[90%] max-w-5xl aspect-video">
+            <video id="modal-player" controls class="w-full h-full rounded-3xl shadow-2xl"></video>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+const supabaseUrl = 'https://akrbndwwdfldvbqgvgsz.supabase.co'
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFrcmJuZHd3ZGZsZHZicWd2Z3N6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyNDIzMjYsImV4cCI6MjA4NzgxODMyNn0.98f9gkiwcs1ZLTa4NSGZ7WLsBZ1zFpWYLqTlm3cs42M'
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+const grid = document.getElementById('project-grid');
+const modal = document.getElementById('video-modal');
+const modalPlayer = document.getElementById('modal-player');
+const closeBtn = document.getElementById('close-modal');
+
+// Force background video play on load
+window.addEventListener('load', () => {
+    const bgVid = document.getElementById('bgVideo');
+    if (bgVid) bgVid.play().catch(() => console.log("Autoplay blocked"));
+});
+
+async function renderGallery() {
+    const { data: projects, error } = await supabase.from('projects').select('*');
+    if (error) return console.error(error);
+
+    grid.innerHTML = '';
+    projects.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'project-card cursor-pointer group';
+        card.innerHTML = `
+            <div class="aspect-video rounded-xl overflow-hidden mb-4 relative">
+                <video src="${project.media_url}" muted loop playsinline class="w-full h-full object-cover"></video>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/20 transition">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-black pl-1">▷</div>
+                </div>
+            </div>
+            <h3 class="text-sm font-bold uppercase tracking-widest">${project.title}</h3>
+        `;
+
+        card.addEventListener('click', () => {
+            modalPlayer.src = project.media_url;
+            modal.classList.add('active');
+            modalPlayer.play();
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+    modalPlayer.pause();
+});
+
+renderGallery();@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap');
+
+body { 
+    font-family: 'Inter', sans-serif;
+    background-color: #2d1b24;
+}
+
+/* Background Video Styling */
+.video-bg-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1; /* Keeps it behind everything */
+    overflow: hidden;
+}
+
+.video-bg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(45, 27, 36, 0.75); /* The Pink Tint */
+}
+
+/* UI Elements */
+.glass-sidebar {
+    background: rgba(255, 182, 193, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    background: rgba(255, 182, 193, 0.15);
+    transform: translateY(-8px);
+}
+
+.nav-link {
+    text-align: left;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+#video-modal.active {
+    display: flex;
+}

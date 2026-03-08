@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Selector | Fintech Explorer</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- ═══════════ BACKGROUND VIDEO LAYER ═══════════ -->
+    <video id="bgVideo" class="bg-video" autoplay loop muted playsinline>
+        <source src="Login/loginbg.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+
+    <!-- ═══════════ UNMUTE BUTTON (moved inside dashboard grid area) ═══════════ -->
+
+    <!-- ═══════════ TOAST NOTIFICATION ═══════════ -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ═══════════ DASHBOARD GRID ═══════════ -->
+    <div class="dashboard">
+
+        <!-- Unmute button — positioned absolutely in top-right of dashboard -->
+        <button id="unmuteBtn" class="unmute-btn" onclick="toggleMute()">▶ UNMUTE AMBIENT</button>
+
+        <!-- ◀ LEFT PANEL — University Ranking -->
+        <aside class="panel panel-left glass-card anim-panel" style="--delay:0s">
+            <div class="panel-header">
+                <span class="panel-title">UNIVERSITY RANKING</span>
+                <span class="panel-tag accent-text">ALL</span>
+            </div>
+            <div class="uni-list" id="uniList">
+                <!-- Rendered by JS -->
+            </div>
+        </aside>
+
+        <!-- 🎯 CENTER PANEL -->
+        <div class="center-col anim-panel" style="--delay:0.1s">
+
+            <!-- Top — Active Theme Intro Card (left blank for intro video) -->
+            <div class="active-theme-card glass-card" id="activeThemeCard">
+                <!-- This section is intentionally left blank. Add your introduction video here. -->
+            </div>
+
+            <!-- Bottom — Theme Scroll Strip -->
+            <div class="theme-strip-wrapper glass-card">
+                <div class="strip-header">
+                    <span class="strip-label">LEARNING THEMES — SCROLL TO EXPLORE</span>
+                    <div class="strip-arrows">
+                        <button class="arrow-btn" onclick="scrollThemes(-1)">‹</button>
+                        <button class="arrow-btn" onclick="scrollThemes(1)">›</button>
+                    </div>
+                </div>
+                <div class="theme-scroll" id="themeScroll">
+
+                    <!-- Theme 1 — Basic Learning (unlocked) -->
+                    <div class="tcard unlocked" data-theme="0" onclick="selectTheme(0)">
+                        <div class="tcard-thumb">
+                            <video class="tcard-video" muted loop playsinline preload="none">
+                                <source src="https://www.pexels.com/download/video/31313620/" type="video/mp4">
+                            </video>
+                            <div class="tcard-thumb-gradient"></div>
+                            <span class="tcard-emoji">📚</span>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 01</span>
+                            <span class="tcard-name" style="color:#ff85a1">Basic Learning</span>
+                            <span class="tcard-desc">Basic learning of finance.</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme 2 — Deep Learning (unlocked) -->
+                    <div class="tcard unlocked" data-theme="1" onclick="selectTheme(1)">
+                        <div class="tcard-thumb">
+                            <video class="tcard-video" muted loop playsinline preload="none">
+                                <source src="Theme2/Forge.mp4" type="video/mp4">
+                            </video>
+                            <div class="tcard-thumb-gradient"></div>
+                            <span class="tcard-emoji">🧠</span>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 02</span>
+                            <span class="tcard-name" style="color:#f39c12">Deep Learning</span>
+                            <span class="tcard-desc">Deep learning of finance.</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme 3 — Case Studies (unlocked) -->
+                    <div class="tcard unlocked" data-theme="2" onclick="selectTheme(2)">
+                        <div class="tcard-thumb">
+                            <video class="tcard-video" muted loop playsinline preload="none">
+                                <source src="Theme3/Snowfall.mp4" type="video/mp4">
+                            </video>
+                            <div class="tcard-thumb-gradient"></div>
+                            <span class="tcard-emoji">📊</span>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 03</span>
+                            <span class="tcard-name" style="color:#a2d2ff">Case Studies</span>
+                            <span class="tcard-desc">Case studies, charts & patterns in finance.</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme 4 — Quiz (locked) -->
+                    <div class="tcard locked" data-theme="3">
+                        <div class="tcard-thumb">
+                            <div class="lock-overlay">🔒</div>
+                            <div class="tcard-thumb-gradient"></div>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 04</span>
+                            <span class="tcard-name" style="color:#a78bfa">Quiz</span>
+                            <span class="tcard-desc">Test your financial knowledge.</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme 5 — Chatbot (locked) -->
+                    <div class="tcard locked" data-theme="4">
+                        <div class="tcard-thumb">
+                            <div class="lock-overlay">🔒</div>
+                            <div class="tcard-thumb-gradient"></div>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 05</span>
+                            <span class="tcard-name" style="color:#34d399">Chatbot</span>
+                            <span class="tcard-desc">AI-powered financial assistant.</span>
+                        </div>
+                    </div>
+
+                    <!-- Theme 6 — Trading Simulation (locked) -->
+                    <div class="tcard locked" data-theme="5">
+                        <div class="tcard-thumb">
+                            <div class="lock-overlay">🔒</div>
+                            <div class="tcard-thumb-gradient"></div>
+                        </div>
+                        <div class="tcard-info">
+                            <span class="tcard-num">THEME 06</span>
+                            <span class="tcard-name" style="color:#fb923c">Trading Sim</span>
+                            <span class="tcard-desc">Simulated trading experience.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ▶ RIGHT PANEL — Leaderboard -->
+        <aside class="panel panel-right glass-card anim-panel" style="--delay:0.2s">
+            <div class="panel-header">
+                <span class="panel-title">LEADERBOARD</span>
+                <span class="panel-tag accent-text">GLOBAL</span>
+            </div>
+
+            <!-- Podium -->
+            <div class="podium">
+                <!-- 2nd -->
+                <div class="podium-item silver">
+                    <span class="podium-medal">🥈</span>
+                    <div class="podium-avatar silver-border">L</div>
+                    <span class="podium-name">Lax</span>
+                    <span class="podium-xp">1,000 XP</span>
+                </div>
+                <!-- 1st -->
+                <div class="podium-item gold">
+                    <span class="podium-medal">🥇</span>
+                    <div class="podium-avatar gold-border">A</div>
+                    <span class="podium-name">Aadarsh</span>
+                    <span class="podium-xp">1,240 XP</span>
+                </div>
+                <!-- 3rd -->
+                <div class="podium-item bronze">
+                    <span class="podium-medal">🥉</span>
+                    <div class="podium-avatar bronze-border">N</div>
+                    <span class="podium-name">Nova</span>
+                    <span class="podium-xp">890 XP</span>
+                </div>
+            </div>
+
+            <div class="lb-divider"></div>
+
+            <!-- Ranked List -->
+            <div class="ranked-list" id="rankedList">
+                <!-- Rendered by JS -->
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- ═══════════ BOTTOM TICKER BAR ═══════════ -->
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span class="ticker-line">💡 Motivation: Every expert trader was once a beginner</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">📈 Progress Today: 2 Lessons Completed</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🎯 Next Goal: Complete Quiz to Unlock Theme 2</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🚀 Keep Going: Consistency beats intensity in trading</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🏆 Achievement: You're in the Top 10 Leaderboard!</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">📚 Tip: Diversification is the only free lunch in finance</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">⚡ Streak: 3 Days Active — Don't Break the Chain!</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🌟 Insight: The market rewards patience, not panic</span>
+            <span class="ticker-dot">·</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="ticker-line">💡 Motivation: Every expert trader was once a beginner</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">📈 Progress Today: 2 Lessons Completed</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🎯 Next Goal: Complete Quiz to Unlock Theme 2</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🚀 Keep Going: Consistency beats intensity in trading</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🏆 Achievement: You're in the Top 10 Leaderboard!</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">📚 Tip: Diversification is the only free lunch in finance</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">⚡ Streak: 3 Days Active — Don't Break the Chain!</span>
+            <span class="ticker-dot">·</span>
+            <span class="ticker-line">🌟 Insight: The market rewards patience, not panic</span>
+            <span class="ticker-dot">·</span>
+        </div>
+    </div>
+
+    <!-- ═══════════ BOTTOM ACCENT BAR ═══════════ -->
+    <div class="bottom-bar"></div>
+
+    <!-- ═══════════ JAVASCRIPT ═══════════ -->
+    <script>
+        /* ── DATA ── */
+        const THEMES = [
+            {
+                id: 0, num: 'THEME 1', name: 'BASIC LEARNING', accent: '#ff85a1', icon: '📚',
+                href: 'Theme1/VIDEOPage.html',
+                video: 'https://www.pexels.com/download/video/31313620/'
+            },
+            {
+                id: 1, num: 'THEME 2', name: 'DEEP LEARNING', accent: '#f39c12', icon: '🧠',
+                href: 'Theme2/Forge.html',
+                video: 'Theme2/Forge.mp4'
+            },
+            {
+                id: 2, num: 'THEME 3', name: 'CASE STUDIES', accent: '#a2d2ff', icon: '📊',
+                href: 'Theme3/VIDEOPage.html',
+                video: 'Theme3/Snowfall.mp4'
+            },
+            { id: 3, num: 'THEME 4', name: 'QUIZ', accent: '#a78bfa', icon: '❓' },
+            { id: 4, num: 'THEME 5', name: 'CHATBOT', accent: '#34d399', icon: '🤖' },
+            { id: 5, num: 'THEME 6', name: 'TRADING SIM', accent: '#fb923c', icon: '📈' }
+        ];
+
+        const UNIVERSITIES = [
+            { name: 'MIT', flag: '🇺🇸', learners: 42, xp: 28400 },
+            { name: 'Stanford', flag: '🇺🇸', learners: 38, xp: 24100 },
+            { name: 'Harvard', flag: '🇺🇸', learners: 35, xp: 21800 },
+            { name: 'IIT Bombay', flag: '🇮🇳', learners: 31, xp: 19500 },
+            { name: 'Oxford', flag: '🇬🇧', learners: 28, xp: 17200 },
+            { name: 'NUS Singapore', flag: '🇸🇬', learners: 24, xp: 15800 },
+            { name: 'ETH Zurich', flag: '🇨🇭', learners: 19, xp: 12400 }
+        ];
+
+        const LEADERBOARD = [
+            { name: 'Aadarsh', xp: 1240, you: true },
+            { name: 'Lax', xp: 1000 },
+            { name: 'Nova', xp: 890 },
+            { name: 'Zara', xp: 750 },
+            { name: 'Reno', xp: 620 },
+            { name: 'Miku', xp: 580 },
+            { name: 'Sojo', xp: 200 },
+            { name: 'Y', xp: 1 }
+        ];
+
+        let activeTheme = 0;
+        let initDone = false; // skip video swap on first selectTheme call
+
+        /* ── RENDER UNIVERSITY RANKING ── */
+        function renderUniList() {
+            const el = document.getElementById('uniList');
+            const maxXP = UNIVERSITIES[0].xp;
+            el.innerHTML = UNIVERSITIES.map((u, i) => {
+                const rank = i + 1;
+                const rankClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : '';
+                const barColor = rank === 1 ? '#ffd700' : rank === 2 ? '#c0c0c0' : rank === 3 ? '#cd7f32' : 'rgba(255,255,255,0.15)';
+                const pct = (u.xp / maxXP * 100).toFixed(0);
+                const xpK = (u.xp / 1000).toFixed(1) + 'K';
+                return `
+            <div class="uni-row">
+                <div class="uni-left">
+                    <span class="uni-rank ${rankClass}">#${rank}</span>
+                    <div class="uni-info">
+                        <span class="uni-name">${u.flag} ${u.name}</span>
+                        <span class="uni-learners">${u.learners} LEARNERS</span>
+                        <div class="uni-bar"><div class="uni-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+                    </div>
+                </div>
+                <span class="uni-xp">${xpK}</span>
+            </div>`;
+            }).join('');
+        }
+
+        /* ── RENDER RANKED LIST ── */
+        function renderRankedList() {
+            const el = document.getElementById('rankedList');
+            el.innerHTML = LEADERBOARD.slice(3).map((p, i) => {
+                const rank = i + 4;
+                const youTag = p.you ? '<span class="you-tag">← YOU</span>' : '';
+                const cls = p.you ? 'ranked-row you-row' : 'ranked-row';
+                return `
+            <div class="${cls}">
+                <span class="ranked-rank">${rank}</span>
+                <span class="ranked-name">${p.name} ${youTag}</span>
+                <span class="ranked-xp">${p.xp.toLocaleString()} XP</span>
+            </div>`;
+            }).join('');
+        }
+
+        /* ── SELECT THEME ── */
+        function selectTheme(idx) {
+            const t = THEMES[idx];
+            if (idx > 2) return; // locked
+            activeTheme = idx;
+            document.documentElement.style.setProperty('--current-accent', t.accent);
+
+            // Swap background video to this theme's video (skip on page init)
+            if (t.video && initDone) {
+                const bgVid = document.getElementById('bgVideo');
+                const src = bgVid.querySelector('source');
+                if (src.getAttribute('src') !== t.video) {
+                    src.setAttribute('src', t.video);
+                    bgVid.load();
+                    bgVid.play().catch(() => { });
+                }
+            }
+            initDone = true;
+
+            // Update active borders on theme cards
+            document.querySelectorAll('.tcard').forEach(c => c.classList.remove('tcard-active'));
+            document.querySelector(`.tcard[data-theme="${idx}"]`).classList.add('tcard-active');
+
+            // Show toast
+            showToast(`${t.num}: ${t.name} ACTIVATED`);
+        }
+
+        /* ── TOAST ── */
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        /* ── UNMUTE ── */
+        function toggleMute() {
+            const vid = document.getElementById('bgVideo');
+            const btn = document.getElementById('unmuteBtn');
+            vid.muted = !vid.muted;
+            btn.textContent = vid.muted ? '▶ UNMUTE AMBIENT' : '🔊 MUTE AMBIENT';
+        }
+
+        /* ── SCROLL ARROWS ── */
+        function scrollThemes(dir) {
+            const el = document.getElementById('themeScroll');
+            el.scrollBy({ left: dir * 220, behavior: 'smooth' });
+        }
+
+        /* ── THEME CARD HOVER (video play/pause) ── */
+        document.querySelectorAll('.tcard.unlocked').forEach(card => {
+            const vid = card.querySelector('.tcard-video');
+            if (!vid) return;
+            card.addEventListener('mouseenter', () => { try { vid.play(); } catch (e) { } });
+            card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+        });
+
+        /* ── INIT ── */
+        renderUniList();
+        renderRankedList();
+        selectTheme(0);
+    </script>
+</body>
+
+</html>

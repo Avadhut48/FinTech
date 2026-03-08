@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blossom Mission | Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="VIDEOPage.css">
+</head>
+<body class="text-[#ffdce3] min-h-screen p-6 overflow-hidden">
+
+    <div class="video-bg-container fixed inset-0 z-0">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover" id="bgVideo">
+            <source src="https://www.pexels.com/download/video/31313620/" type="video/mp4">
+        </video>
+        <div class="video-overlay absolute inset-0 bg-black/30"></div>
+    </div>
+
+    <div class="relative z-10 grid grid-cols-12 gap-6 h-[92vh]">
+        
+        <aside class="col-span-12 lg:col-span-2 glass-sidebar rounded-3xl p-6 border border-white/10">
+            <p class="text-[10px] uppercase tracking-widest opacity-40 mb-8">Navigation</p>
+            <nav class="flex flex-col gap-3">
+                <a href="VIDEOPage.html" class="nav-link active">Victim Stories</a>
+                <a href="BlossomQuiz.html" class="nav-link">Field Records</a>
+            </nav>
+        </aside>
+
+        <div class="col-span-12 lg:col-span-10 flex flex-col gap-6">
+            
+            <header class="glass-sidebar rounded-3xl p-8 border border-white/10 flex items-center justify-center">
+                <h1 class="text-3xl font-serif tracking-[0.5em] uppercase opacity-90 italic">If I Could Speak</h1>
+            </header>
+
+            <main class="flex-1 glass-sidebar rounded-3xl p-10 border border-white/10 overflow-y-auto">
+                <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center py-20 opacity-20 italic">Initialising archive connection...</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-md">
+        <button id="close-modal" class="absolute top-10 right-10 text-white text-5xl font-light hover:text-pink-400 transition">&times;</button>
+        <div class="w-[90%] max-w-5xl aspect-video">
+            <video id="modal-player" controls class="w-full h-full rounded-3xl shadow-2xl border border-white/10"></video>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

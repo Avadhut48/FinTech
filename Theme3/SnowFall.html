@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Records | Blossom Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="VIDEOPage.css">
+</head>
+<body class="text-[#ffdce3] min-h-screen p-6 overflow-hidden">
+
+    <div class="video-bg-container fixed inset-0 z-0">
+        <video autoplay loop muted playsinline class="w-full h-full object-cover">
+            <source src="Snowfall1.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay absolute inset-0 bg-black/30"></div>
+    </div>
+
+    <div class="relative z-10 grid grid-cols-12 gap-6 h-[92vh]">
+        
+        <aside class="col-span-12 lg:col-span-2 glass-sidebar rounded-3xl p-6 flex flex-col">
+            <p class="text-[10px] uppercase tracking-widest opacity-40 mb-8">Sections</p>
+            <nav class="flex flex-col gap-3">
+                <a href="VIDEOPage.html" class="nav-link">Victim Stories</a>
+                <a href="SnowFall.html" class="nav-link active">Field Records</a>
+            </nav>
+        </aside>
+
+        <div class="col-span-12 lg:col-span-10 flex flex-col gap-6">
+            
+            <header class="glass-sidebar rounded-3xl p-8 flex items-center justify-center">
+                <h1 class="text-3xl font-serif tracking-[0.5em] uppercase opacity-90 italic">If I Could Speak</h1>
+            </header>
+
+            <main class="flex-1 glass-sidebar rounded-3xl p-10 overflow-y-auto">
+                <div id="topic-menu" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    </div>
+
+                <div id="quiz-wrapper" class="hidden max-w-2xl mx-auto py-10">
+                    <div class="flex justify-between items-center mb-8">
+                        <span id="progress-text" class="text-[10px] uppercase tracking-widest opacity-40">Entry 01/10</span>
+                        <span id="score-live" class="text-[10px] uppercase tracking-widest text-pink-400">Points: 0</span>
+                    </div>
+                    <h2 id="question-text" class="text-2xl mb-10 italic uppercase tracking-widest">Initialising...</h2>
+                    <div id="options-grid" class="flex flex-col gap-4"></div>
+                    <button id="next-btn" class="hidden w-full mt-10 p-5 rounded-2xl bg-pink-500/20 border border-pink-500/50 text-[10px] uppercase tracking-[0.4em] hover:bg-pink-500/40 transition-all">
+                        Confirm Data →
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Fintech randomized bank
+        const fintechQuestions = [
+            { q: "What is 'DeFi' in the financial sector?", a: ["Deferred Finance", "Decentralized Finance", "Digital Fidelity", "Defined Interest"], correct: 1 },
+            { q: "Foundation technology for Cryptocurrency?", a: ["Cloud Computing", "AI", "Blockchain", "Quantum"], correct: 2 },
+            { q: "Purpose of 'RegTech' applications?", a: ["Registration", "Regulatory Compliance", "Regional Trade", "Regular Tech"], correct: 1 },
+            { q: "Startup valued over $1 Billion?", a: ["Pegasus", "Unicorn", "Centaur", "Phoenix"], correct: 1 },
+            { q: "Small-scale online payment term?", a: ["Nano-pay", "Bit-pay", "Micro-transaction", "Mini-trade"], correct: 2 },
+            { q: "Focus of 'InsurTech' innovation?", a: ["Hardware", "Insurance Industry", "Cyber Security", "Banking"], correct: 1 },
+            { q: "API meaning in Open Banking?", a: ["Application Programming Interface", "Auto Payment", "Access Point", "Account Index"], correct: 0 },
+            { q: "What defines a 'Neo-bank'?", a: ["Youth Bank", "Digital-only Bank", "New Currency Bank", "Federal Bank"], correct: 1 },
+            { q: "Basis of 'Smart Contracts'?", a: ["PDF Files", "Self-executing Blockchain code", "Legal AI", "Voice signatures"], correct: 1 },
+            { q: "What is 'KYC' compliance?", a: ["Keep Your Capital", "Know Your Customer", "Key Yield", "Knowledge Center"], correct: 1 }
+        ];
+
+        const archiveData = {
+            'Environmental': {
+                img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=500",
+                desc: "10 Fintech Analysis Records.",
+                questions: fintechQuestions
+            },
+            'System Logs': {
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=500",
+                desc: "Core status reports.",
+                questions: [{ q: "SIGNAL STATUS?", a: ["ACTIVE", "NULL"], correct: 1 }]
+            },
+            'Field Notes': {
+                img: "https://images.unsplash.com/photo-1551288049-bbbda536339a?q=80&w=500",
+                desc: "Market fluctuation logs.",
+                questions: [{ q: "ANOMALY?", a: ["YES", "NO"], correct: 0 }]
+            }
+        };
+
+        let currentStep = 0, score = 0, activeQuestions = [];
+
+        function initMenu() {
+            const menu = document.getElementById('topic-menu');
+            menu.innerHTML = '';
+            Object.keys(archiveData).forEach(key => {
+                const item = archiveData[key];
+                const card = document.createElement('div');
+                card.className = "project-card cursor-pointer group overflow-hidden transition-all p-6";
+                card.onclick = () => {
+                    document.getElementById('topic-menu').classList.add('hidden');
+                    document.getElementById('quiz-wrapper').classList.remove('hidden');
+                    activeQuestions = item.questions.sort(() => 0.5 - Math.random()).slice(0, 10);
+                    currentStep = 0; score = 0;
+                    showQuestion();
+                };
+                card.innerHTML = `
+                    <div class="h-40 -m-6 mb-6 overflow-hidden relative">
+                        <img src="${item.img}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <h3 class="text-lg font-bold uppercase tracking-widest text-pink-300">${key}</h3>
+                    <p class="text-[10px] opacity-40 mt-2 italic">${item.desc}</p>
+                `;
+                menu.appendChild(card);
+            });
+        }
+
+        function showQuestion() {
+            const data = activeQuestions[currentStep];
+            const optionsGrid = document.getElementById('options-grid');
+            const nextBtn = document.getElementById('next-btn');
+            document.getElementById('question-text').innerText = data.q;
+            document.getElementById('progress-text').innerText = `Entry ${currentStep + 1}/10`;
+            document.getElementById('score-live').innerText = `Points: ${score}`;
+            optionsGrid.innerHTML = ''; nextBtn.classList.add('hidden');
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-white/10 bg-white/5 hover:bg-pink-500/10 transition-all text-sm";
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    optionsGrid.querySelectorAll('button').forEach(b => { b.disabled = true; b.style.opacity = "0.3"; });
+                    if(i === data.correct) score += 10;
+                    btn.style.opacity = "1"; btn.style.borderColor = "rgba(255, 182, 193, 0.6)";
+                    nextBtn.classList.remove('hidden');
+                };
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            currentStep++;
+            if(currentStep < activeQuestions.length) showQuestion();
+            else {
+                document.getElementById('quiz-wrapper').innerHTML = `
+                    <div class="text-center py-20">
+                        <h2 class="text-4xl font-bold text-pink-400 mb-4">${score}</h2>
+                        <p class="uppercase tracking-widest opacity-50 mb-10">Analysis Complete</p>
+                        <button onclick="location.reload()" class="nav-link active inline-block px-8 py-3">Return to Archive</button>
+                    </div>`;
+            }
+        };
+        initMenu();
+    </script>
+</body>
+</html>
